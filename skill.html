@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Portfolio - Rey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #f59e0b;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #5A0000 0%, #8B0000 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-right: 1rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .html-icon { background: #e34f26; }
+        .css-icon { background: #1572b6; }
+        .js-icon { background: #f7df1e; color: #000 !important; }
+
+        .skill-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .skill-description {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 1rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-label {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .progress-percentage {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1.5s ease-in-out;
+        }
+
+        .html-progress { background: #e34f26; width: 0; }
+        .css-progress { background: #1572b6; width: 0; }
+        .js-progress { background: #f7df1e; width: 0; }
+
+        /* Projects Showcase */
+        .projects-section {
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateX(5px);
+            background: #f1f5f9;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .project-description {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: white;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .skill-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .skill-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .skill-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <img src="Profil2.jpg" 
+                 alt="Profile" class="profile-img">
+            <h1 class="name">Reynaldi Sinaga</h1>
+            <p class="title">Frontend Developer Specialist</p>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="skills-grid">
+            <!-- HTML Skill Card -->
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon html-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3 class="skill-title">HTML5</h3>
+                </div>
+                <p class="skill-description">
+                    Menguasai struktur semantik HTML5, form validation, accessibility, 
+                    dan best practices untuk SEO optimization.
+                </p>
+                
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Semantic HTML</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill html-progress" data-width="10"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Forms & Validation</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill html-progress" data-width="10"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">SEO Optimization</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill html-progress" data-width="10"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSS Skill Card -->
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon css-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h3 class="skill-title">CSS3</h3>
+                </div>
+                <p class="skill-description">
+                    Expert dalam responsive design, Flexbox, Grid, animations, 
+                    dan modern CSS frameworks.
+                </p>
+                
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Responsive Design</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill css-progress" data-width="10"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Flexbox & Grid</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill css-progress" data-width="10"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">CSS Animations</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill css-progress" data-width="10"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon python-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3 class="skill-title">Python</h3>
+                </div>
+                <p class="skill-description">
+                    Expert dalam responsive design, Flexbox, Grid, animations, 
+                    dan modern CSS frameworks.
+                </p>
+                
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Responsive Design</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill css-progress" data-width="10"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Flexbox & Grid</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill css-progress" data-width="10"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">CSS Animations</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill css-progress" data-width="10"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- JavaScript Skill Card -->
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon js-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3 class="skill-title">JavaScript</h3>
+                </div>
+                <p class="skill-description">
+                    Menguasai ES6+, DOM manipulation, async programming, 
+                    dan modern JavaScript frameworks.
+                </p>
+                
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">ES6+ Features</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill js-progress" data-width="10"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">DOM Manipulation</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill js-progress" data-width="10"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Async/Await</span>
+                        <span class="progress-percentage">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill js-progress" data-width="10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="projects-section">
+            <h2 class="section-title">Project Highlights</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3 class="project-title">Responsive Portfolio</h3>
+                    <p class="project-description">Website portofolio fully responsive dengan animasi CSS modern</p>
+                </div>
+                <div class="project-card">
+                    <h3 class="project-title">E-commerce UI</h3>
+                    <p class="project-description">User interface untuk platform e-commerce dengan design system</p>
+                </div>
+                <div class="project-card">
+                    <h3 class="project-title">Dashboard Admin</h3>
+                    <p class="project-description">Admin dashboard dengan chart dan data visualization</p>
+                </div>
+            </div>
+        </div>
+
+<center style="margin: 2rem 0;">
+    <a href="index.html" 
+       style="display: inline-block; 
+              padding: 12px 30px; 
+              background: #DC143C; 
+              color: white; 
+              text-decoration: none; 
+              border-radius: 8px; 
+              font-weight: bold; 
+              font-size: 16px; 
+              box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+              transition: all 0.3s ease;">
+        <i class="fas fa-code"></i> Kembali
+    </a>
+</center>
+
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 Reynaldi Sinaga. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Animate progress bars on scroll
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            progressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                bar.style.width = width + '%';
+            });
+        }
+
+        // Animate on page load
+        window.addEventListener('load', animateProgressBars);
+
+        // Optional: Animate on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateProgressBars();
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.skills-grid'));
+    </script>
+</body>
+</html>
